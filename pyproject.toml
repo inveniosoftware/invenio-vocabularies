@@ -155,6 +155,7 @@ build-backend = "hatchling.build"
 [tool.babel.compile_catalog]
 directory = "invenio_vocabularies/translations/"
 [tool.babel.extract_messages]
+project = "invenio-vocabularies"
 copyright_holder = "CERN"
 msgid_bugs_address = "info@inveniosoftware.org"
 mapping_file = "pyproject.toml"
@@ -164,6 +165,10 @@ add_comments = "NOTE"
 [tool.babel.init_catalog]
 input_file = "invenio_vocabularies/translations/messages.pot"
 output_dir = "invenio_vocabularies/translations/"
+
+[[tool.babel.mappings]]
+method = "ignore"
+pattern = "**/node_modules/**"
 
 [[tool.babel.mappings]]
 method = "javascript"
