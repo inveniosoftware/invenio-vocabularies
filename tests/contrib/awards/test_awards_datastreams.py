@@ -331,6 +331,25 @@ def test_awards_service_writer_update_existing(
     award_rec._record.delete(force=True)
 
 
+def test_awards_service_writer_skip_unchanged_ignores_funder_name(
+    app, search_clear, example_funder_ec, award_full_data, service
+):
+    """Re-import with funder id only must skip; read() adds funder.name."""
+    writer = AwardsServiceWriter(update=True)
+    created = writer.write(stream_entry=StreamEntry(award_full_data))
+    Award.index.refresh()
+    before = service.read(system_identity, created.entry.id).to_dict()
+    assert before["funder"].get("name") == example_funder_ec["name"]
+
+    result = writer.write(stream_entry=StreamEntry(award_full_data))
+    assert result.op_type == "skip"
+
+    after = service.read(system_identity, created.entry.id).to_dict()
+    assert after["revision_id"] == before["revision_id"]
+
+    created.entry._record.delete(force=True)
+
+
 def test_awards_service_writer_update_non_existing(
     app, search_clear, example_funder_ec, award_full_data, service
 ):
