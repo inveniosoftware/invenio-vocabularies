@@ -1,5 +1,5 @@
 # Translations template for invenio-vocabularies.
-# Copyright (C) 2025 CERN
+# Copyright (C) 2026 CERN
 # This file is distributed under the same license as the
 # invenio-vocabularies project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
@@ -7,16 +7,16 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: invenio-vocabularies 8.1.0\n"
+"Project-Id-Version: invenio-vocabularies VERSION\n"
 "Report-Msgid-Bugs-To: info@inveniosoftware.org\n"
-"POT-Creation-Date: 2025-07-08 17:23+0200\n"
+"POT-Creation-Date: 2026-12-18 18:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: invenio_vocabularies/config.py:44
 msgid "GRID"
@@ -55,17 +55,17 @@ msgstr ""
 msgid "ORCID"
 msgstr ""
 
-#: invenio_vocabularies/administration/views/vocabularies.py:37
-#: invenio_vocabularies/config.py:175
-#: invenio_vocabularies/contrib/affiliations/config.py:61
-#: invenio_vocabularies/contrib/funders/config.py:60
-#: invenio_vocabularies/contrib/names/config.py:55
-#: invenio_vocabularies/contrib/subjects/config.py:70
+#: invenio_vocabularies/administration/views/vocabularies.py:34
+#: invenio_vocabularies/config.py:220
+#: invenio_vocabularies/contrib/affiliations/config.py:59
+#: invenio_vocabularies/contrib/funders/config.py:58
+#: invenio_vocabularies/contrib/names/config.py:50
+#: invenio_vocabularies/contrib/subjects/config.py:67
 msgid "Name"
 msgstr ""
 
-#: invenio_vocabularies/administration/views/vocabularies.py:38
-#: invenio_vocabularies/config.py:179
+#: invenio_vocabularies/administration/views/vocabularies.py:35
+#: invenio_vocabularies/config.py:224
 msgid "Number of entries"
 msgstr ""
 
@@ -77,64 +77,80 @@ msgstr ""
 msgid "Load ROR affiliations"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:68
+#: invenio_vocabularies/jobs.py:69
 msgid "Process ROR funders"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:69
+#: invenio_vocabularies/jobs.py:70
 msgid "Load ROR funders"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:106
+#: invenio_vocabularies/jobs.py:105
 msgid "Import awards from OpenAIRE"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:107
+#: invenio_vocabularies/jobs.py:106
 msgid "Import Awards OpenAIRE"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:141
+#: invenio_vocabularies/jobs.py:146
 msgid "Update awards from CORDIS"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:142
+#: invenio_vocabularies/jobs.py:147
 msgid "Update Awards CORDIS"
 msgstr ""
 
-#: invenio_vocabularies/jobs.py:169 invenio_vocabularies/jobs.py:170
+#: invenio_vocabularies/jobs.py:186 invenio_vocabularies/jobs.py:187
 msgid "Import ORCID data"
 msgstr ""
 
+#: invenio_vocabularies/jobs.py:232
+msgid "Import subjects from EuroSciVoc"
+msgstr ""
+
+#: invenio_vocabularies/jobs.py:233
+msgid "Import Subjects EuroSciVoc"
+msgstr ""
+
+#: invenio_vocabularies/jobs.py:245
+msgid "Import Affiliations from EDMO"
+msgstr ""
+
+#: invenio_vocabularies/jobs.py:246
+msgid "Import EDMO Affiliations"
+msgstr ""
+
+#: invenio_vocabularies/administration/views/vocabularies.py:18
 #: invenio_vocabularies/administration/views/vocabularies.py:21
-#: invenio_vocabularies/administration/views/vocabularies.py:24
 msgid "Vocabulary Types"
 msgstr ""
 
-#: invenio_vocabularies/administration/views/vocabularies.py:25
+#: invenio_vocabularies/administration/views/vocabularies.py:22
 msgid "Site management"
 msgstr ""
 
-#: invenio_vocabularies/contrib/affiliations/config.py:57
-#: invenio_vocabularies/contrib/funders/config.py:56
-#: invenio_vocabularies/contrib/names/config.py:51
-#: invenio_vocabularies/contrib/subjects/config.py:66
-#: invenio_vocabularies/services/config.py:67
+#: invenio_vocabularies/contrib/affiliations/config.py:55
+#: invenio_vocabularies/contrib/funders/config.py:54
+#: invenio_vocabularies/contrib/names/config.py:46
+#: invenio_vocabularies/contrib/subjects/config.py:63
+#: invenio_vocabularies/services/config.py:61
 msgid "Best match"
 msgstr ""
 
-#: invenio_vocabularies/contrib/affiliations/config.py:65
-#: invenio_vocabularies/contrib/funders/config.py:64
-#: invenio_vocabularies/contrib/names/config.py:59
-#: invenio_vocabularies/contrib/subjects/config.py:74
-#: invenio_vocabularies/services/config.py:75
+#: invenio_vocabularies/contrib/affiliations/config.py:63
+#: invenio_vocabularies/contrib/funders/config.py:62
+#: invenio_vocabularies/contrib/names/config.py:54
+#: invenio_vocabularies/contrib/subjects/config.py:71
+#: invenio_vocabularies/services/config.py:69
 msgid "Newest"
 msgstr ""
 
-#: invenio_vocabularies/contrib/affiliations/config.py:69
-#: invenio_vocabularies/contrib/funders/config.py:68
-#: invenio_vocabularies/contrib/names/config.py:63
-#: invenio_vocabularies/contrib/subjects/config.py:78
-#: invenio_vocabularies/services/config.py:79
+#: invenio_vocabularies/contrib/affiliations/config.py:67
+#: invenio_vocabularies/contrib/funders/config.py:66
+#: invenio_vocabularies/contrib/names/config.py:58
+#: invenio_vocabularies/contrib/subjects/config.py:75
+#: invenio_vocabularies/services/config.py:73
 msgid "Oldest"
 msgstr ""
 
@@ -164,7 +180,7 @@ msgstr ""
 msgid "Missing title attribute for award {award_id}"
 msgstr ""
 
-#: invenio_vocabularies/contrib/awards/datastreams.py:244
+#: invenio_vocabularies/contrib/awards/datastreams.py:402
 #, python-brace-format
 msgid "No related legal basis programme found for project {project_id}"
 msgstr ""
@@ -185,7 +201,7 @@ msgstr ""
 msgid "Id not found in ROR entry."
 msgstr ""
 
-#: invenio_vocabularies/contrib/common/ror/datastreams.py:179
+#: invenio_vocabularies/contrib/common/ror/datastreams.py:140
 msgid "Name with type ror_display not found in ROR entry."
 msgstr ""
 
