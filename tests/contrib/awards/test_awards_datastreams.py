@@ -4,6 +4,7 @@
 """Awards datastreams tests."""
 
 from copy import deepcopy
+from datetime import timedelta
 
 import pytest
 from invenio_access.permissions import system_identity
@@ -358,6 +359,47 @@ def test_awards_cordis_transformer(app, expected_from_cordis_project_xml):
     transformed_award_data = cordis_transformer.apply(StreamEntry(award["project"]))
 
     assert transformed_award_data.entry == expected_from_cordis_project_xml
+
+
+@pytest.mark.parametrize(
+    "since_delta, since, last_update, filtered",
+    [
+        (timedelta(0), None, "2026-10-28 12:44:21", False),
+        (timedelta(0), "2026-11-01T00:00:00+00:00", "2026-10-28 12:44:21", True),
+        (timedelta(0), "2026-11-01T00:00:00+00:00", "2026-11-02 08:00:00", False),
+        (timedelta(0), "2026-11-01T00:00:00+00:00", None, False),
+        # `since` is compared in UTC: 01:00+01:00 is 00:00 UTC
+        (timedelta(0), "2026-11-01T01:00:00+01:00", "2026-11-01 00:30:00", False),
+        (timedelta(0), "2026-11-01T01:00:00+01:00", "2026-10-31 23:30:00", True),
+        # updated after the dump the last run read was built, so not in that dump
+        (timedelta(days=40), "2026-11-10T14:02:00+00:00", "2026-11-07 10:00:00", False),
+        (timedelta(days=40), "2026-11-10T14:02:00+00:00", "2026-10-01 14:03:00", False),
+        (timedelta(days=40), "2026-11-10T14:02:00+00:00", "2026-10-01 14:01:00", True),
+        # dict of timedelta kwargs, as set from an environment variable
+        ({"days": 40}, "2026-11-10T14:02:00+00:00", "2026-10-01 14:03:00", False),
+        ({"days": 40}, "2026-11-10T14:02:00+00:00", "2026-10-01 14:01:00", True),
+    ],
+)
+def test_awards_cordis_transformer_since(
+    app,
+    set_app_config_fn_scoped,
+    expected_from_cordis_project_xml,
+    since_delta,
+    since,
+    last_update,
+    filtered,
+):
+    """Projects updated before ``since`` minus the delta are skipped untransformed."""
+    set_app_config_fn_scoped({"VOCABULARIES_AWARDS_CORDIS_SINCE_DELTA": since_delta})
+    project = next(XMLReader().read(CORDIS_PROJECT_XML))["project"]
+    if last_update:
+        project["lastupdatedate"] = last_update
+
+    transformer = CORDISProjectTransformer(pic_mapping={}, since=since)
+    result = transformer.apply(StreamEntry(project))
+
+    assert result.filtered is filtered
+    assert result.entry == (project if filtered else expected_from_cordis_project_xml)
 
 
 def test_awards_cordis_transformer_resolves_pic_to_ror(app):
