@@ -106,8 +106,8 @@ class RORTransformer(BaseTransformer):
         if not ror["id"]:
             raise TransformerError(_("Id not found in ROR entry."))
 
-        # Using set so aliases are unique
-        aliases = set()
+        # Ordered unique aliases (not a set) so re-imports keep stable order
+        aliases = []
         acronym = None
         for name in record.get("names"):
             lang = name.get("lang", "en")
@@ -118,20 +118,21 @@ class RORTransformer(BaseTransformer):
             if "label" in name["types"]:
                 ror["title"][lang] = name["value"]
             if "alias" in name["types"]:
-                aliases.add(name["value"])
+                if name["value"] not in aliases:
+                    aliases.append(name["value"])
             if "acronym" in name["types"]:
                 # The first acronyn goes in acronym field to maintain
                 # compatability with existing data structure
                 if not acronym:
                     acronym = name["value"]
-                else:
-                    aliases.add(name["value"])
+                elif name["value"] not in aliases:
+                    aliases.append(name["value"])
         if "en" not in ror["title"]:
             ror["title"]["en"] = ror["name"]
         if acronym:
             ror["acronym"] = acronym
         if aliases:
-            ror["aliases"] = list(aliases)
+            ror["aliases"] = aliases
 
         # ror_display is required and should be in every entry
         if not ror["name"]:

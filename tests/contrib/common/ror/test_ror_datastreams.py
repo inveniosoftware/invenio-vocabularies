@@ -4,6 +4,7 @@
 """ROR-related Datastreams Readers/Writers/Transformers tests."""
 
 import io
+from copy import deepcopy
 from unittest.mock import patch
 
 import pytest
@@ -13,6 +14,7 @@ from invenio_vocabularies.contrib.common.ror.datastreams import (
     RORHTTPReader,
     RORTransformer,
 )
+from invenio_vocabularies.datastreams import StreamEntry
 from invenio_vocabularies.datastreams.errors import ReaderError
 
 API_JSON_RESPONSE_CONTENT = {
@@ -240,3 +242,39 @@ def test_ror_http_reader_iter_not_implemented():
 def test_ror_transformer(app, dict_ror_entry, expected_from_ror_json):
     transformer = RORTransformer()
     assert expected_from_ror_json == transformer.apply(dict_ror_entry).entry
+
+
+def test_ror_transformer_aliases_stable_order(app):
+    """Aliases keep first-seen order; re-transform does not reshuffle."""
+    raw = {
+        "id": "https://ror.org/05dxps055",
+        "domains": [],
+        "links": [],
+        "locations": [
+            {
+                "geonames_details": {
+                    "country_code": "US",
+                    "country_name": "United States",
+                    "name": "Pasadena",
+                }
+            }
+        ],
+        "names": [
+            {
+                "value": "California Institute of Technology",
+                "types": ["ror_display", "label"],
+                "lang": "en",
+            },
+            {"value": "Caltech", "types": ["alias"], "lang": None},
+            {"value": "CIT alias", "types": ["alias"], "lang": None},
+            {"value": "Caltech", "types": ["alias"], "lang": None},
+        ],
+        "status": "active",
+        "types": ["education"],
+        "external_ids": [],
+    }
+    transformer = RORTransformer()
+    first = transformer.apply(StreamEntry(deepcopy(raw))).entry["aliases"]
+    second = transformer.apply(StreamEntry(deepcopy(raw))).entry["aliases"]
+    assert first == ["Caltech", "CIT alias"]
+    assert first == second

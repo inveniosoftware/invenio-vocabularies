@@ -4,6 +4,7 @@
 """Writers module."""
 
 from abc import ABC, abstractmethod
+from copy import deepcopy
 from pathlib import Path
 
 import yaml
@@ -11,6 +12,7 @@ from flask import current_app
 from invenio_access.permissions import system_identity
 from invenio_pidstore.errors import PIDAlreadyExists, PIDDoesNotExistError
 from invenio_records.systemfields.relations.errors import InvalidRelationValue
+from invenio_records.systemfields.relations.mapping import RelationsMapping
 from invenio_records_resources.proxies import current_service_registry
 from marshmallow import ValidationError
 from sqlalchemy.exc import NoResultFound
@@ -82,11 +84,50 @@ class ServiceWriter(BaseWriter):
     def _resolve(self, id_):
         return self._service.read(self._identity, id_)
 
+    def _normalize(self, data, record):
+        """Load data through the service schema (same cleaning as create/update)."""
+        normalized, _ = self._service.schema.load(
+            data,
+            context={
+                "identity": self._identity,
+                "pid": record.pid,
+                "record": record,
+            },
+        )
+        return normalized
+
+    def _without_dereferenced_relations(self, data, record):
+        """Drop dereferenced relation labels (e.g. funder.name) for compare."""
+        data = deepcopy(data)
+        try:
+            RelationsMapping(record=data, fields=record.relations._fields).clean()
+        except AttributeError:
+            pass
+        return data
+
     def _do_update(self, entry):
         vocab_id = self._entry_id(entry)
         current_app.logger.debug(f"Resolving entry with ID: {vocab_id}")
         current = self._resolve(vocab_id)
-        updated = dict(current.to_dict(), **entry)
+        current_dict = current.to_dict()
+        updated = dict(current_dict, **entry)
+        # Compare after Marshmallow so SanitizedUnicode etc. don't fake a change.
+        # Strip dereferenced relation labels so `{id}` vs `{id, name}` is not a change.
+        # If the stored entry no longer loads (schema change), skip the equality
+        # check and fall through to update.
+        record = current._obj
+        try:
+            unchanged = self._normalize(
+                self._without_dereferenced_relations(current_dict, record), record
+            ) == self._normalize(
+                self._without_dereferenced_relations(updated, record), record
+            )
+        except ValidationError:
+            unchanged = False
+        if unchanged:
+            current_app.logger.debug(f"Skipping unchanged entry with ID: {vocab_id}")
+            return StreamEntry(entry, record=current, op_type="skip")
+
         current_app.logger.debug(f"Updating entry with ID: {vocab_id}")
         return StreamEntry(
             self._service.update(self._identity, vocab_id, updated), op_type="update"
