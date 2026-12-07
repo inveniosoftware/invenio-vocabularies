@@ -49,8 +49,9 @@ class BaseReader(ABC):
     def __init__(self, origin=None, mode="r", *args, **kwargs):
         """Constructor.
 
-        :param origin: Data source (e.g. filepath).
-                       Can be none in case of piped readers.
+        Args:
+            origin: Data source (e.g. filepath).
+                Can be none in case of piped readers.
         """
         self._origin = origin
         self._mode = mode
@@ -405,10 +406,11 @@ class SPARQLReader(BaseReader):
     def __init__(self, origin, query, mode="r", client_params=None, *args, **kwargs):
         """Initialize the reader with the data source.
 
-        :param origin: The SPARQL endpoint from which to fetch the RDF data.
-        :param query: The SPARQL query to execute.
-        :param mode: Mode of operation (default is 'r' for reading).
-        :param client_params: Additional client parameters to pass to the SPARQL client.
+        Args:
+            origin: The SPARQL endpoint from which to fetch the RDF data.
+            query: The SPARQL query to execute.
+            mode: Mode of operation (default is 'r' for reading).
+            client_params: Additional client parameters to pass to the SPARQL client.
         """
         self._origin = origin
         self._query = query

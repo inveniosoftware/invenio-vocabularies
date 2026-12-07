@@ -22,16 +22,19 @@ class VocabularyIdProvider(BaseProvider):
 
         Note: if the object_type and object_uuid values are passed, then the
         PID status will be automatically setted to
-        :attr:`invenio_pidstore.models.PIDStatus.REGISTERED`.
+        `invenio_pidstore.models.PIDStatus.REGISTERED`.
 
         For more information about parameters,
-        see :meth:`invenio_pidstore.providers.base.BaseProvider.create`.
+        see `invenio_pidstore.providers.base.BaseProvider.create`.
 
-        :param object_type: The object type. (Default: None.)
-        :param object_uuid: The object identifier. (Default: None).
-        :param record: A vocabulary record.
-        :param kwargs: Addtional options
-        :returns: A :class:`VocabularyIdProvider` instance.
+        Args:
+            object_type: The object type. (Default: None.)
+            object_uuid: The object identifier. (Default: None).
+            record: A vocabulary record.
+            kwargs: Addtional options
+
+        Returns:
+            A `VocabularyIdProvider` instance.
         """
         assert record is not None, "Missing or invalid 'record'."
         assert "id" in record and isinstance(
@@ -69,13 +72,16 @@ class CustomVocabularyPIDProvider(BaseProvider):
         Relies on the record having already a pid_value.
 
         For more information about parameters,
-        see :meth:`invenio_pidstore.providers.base.BaseProvider.create`.
+        see `invenio_pidstore.providers.base.BaseProvider.create`.
 
-        :param object_type: The object type. (Default: None.)
-        :param object_uuid: The object identifier. (Default: None).
-        :param record: An affiliation vocabulary record.
-        :param kwargs: Addtional options
-        :returns: A :class:`AffiliationProvider` instance.
+        Args:
+            object_type: The object type. (Default: None.)
+            object_uuid: The object identifier. (Default: None).
+            record: An affiliation vocabulary record.
+            kwargs: Addtional options
+
+        Returns:
+            A `AffiliationProvider` instance.
         """
         assert record is not None, "Missing or invalid 'record'."
         assert "id" in record and isinstance(

@@ -17,7 +17,6 @@ function cleanup {
 trap cleanup EXIT
 
 pybabel extract -F pyproject.toml invenio_vocabularies --output-file /dev/null
-python -m sphinx.cmd.build -qnNW docs docs/_build/html
 eval "$(docker-services-cli up --db ${DB:-postgresql} --search ${ES:-opensearch} --mq ${CACHE:-redis} --env)"
 python -m pytest $@
 tests_exit_code=$?

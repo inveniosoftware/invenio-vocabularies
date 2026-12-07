@@ -32,8 +32,9 @@ class OrcidDataSyncReader(BaseReader):
     def __init__(self, origin=None, mode="r", since=None, *args, **kwargs):
         """Constructor.
 
-        :param origin: Data source (e.g. filepath).
-                       Can be none in case of piped readers.
+        Args:
+            origin: Data source (e.g. filepath).
+                Can be none in case of piped readers.
         """
         super().__init__(origin=origin, mode=mode, *args, **kwargs)
         self.s3_client = S3OrcidClient()

@@ -152,8 +152,8 @@ VOCABULARIES_AWARDS_EC_ROR_ID = "00k4n6c32"
 VOCABULARIES_AWARDS_PIC_MAPPING_SOURCE = "10.5281/zenodo.21345462"
 """Source of the PIC -> ROR mapping used by the CORDIS awards datastream.
 
-Zenodo concept DOI of the record holding ``pic_mapping.csv``, or a local
-CSV file path. Set to ``None`` to disable PIC resolution.
+Zenodo concept DOI of the record holding `pic_mapping.csv`, or a local
+CSV file path. Set to `None` to disable PIC resolution.
 """
 
 VOCABULARIES_AWARDS_OPENAIRE_FILTERS = []
@@ -268,7 +268,7 @@ VOCABULARIES_ORCID_ORG_IDS_MAPPING_PATH = None
 """Path to the CSV file for mapping ORCiD organization IDs to affiliation IDs.
 
 The path can be specified as either an absolute path or a relative path within the
-Flask app instance folder (i.e. ``current_app.instance_path``).
+Flask app instance folder (i.e. `current_app.instance_path`).
 
 The CSV file should have the following columns:
 
