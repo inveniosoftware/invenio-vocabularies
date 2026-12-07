@@ -12,11 +12,12 @@ class AffiliationsLabels(VocabularyLabels):
     def __init__(self, vocabulary, cache=True, cache_ttl=3600, service_id=None):
         """Initialize the labels.
 
-        :param vocabulary: the name of the vocabulary type.
-        :param cache: use simple process in-memory cache when True.
-        :param cache_ttl: cache expiration in seconds.
-        :param service_id: the id of the registered service to be used
-            when fetching values for the vocabulary.
+        Args:
+            vocabulary: the name of the vocabulary type.
+            cache: use simple process in-memory cache when True.
+            cache_ttl: cache expiration in seconds.
+            service_id: the id of the registered service to be used
+                when fetching values for the vocabulary.
         """
         super().__init__(
             vocabulary,

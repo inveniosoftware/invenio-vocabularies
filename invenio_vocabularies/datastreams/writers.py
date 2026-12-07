@@ -34,8 +34,11 @@ class BaseWriter(ABC):
     def write(self, stream_entry, *args, **kwargs):
         """Writes the input stream entry to the target output.
 
-        :returns: A StreamEntry. The result of writing the entry.
-                  Raises WriterException in case of errors.
+        Returns:
+            A StreamEntry. The result of writing the entry.
+
+        Raises:
+            WriterException: in case of errors.
 
         """
         pass
@@ -44,8 +47,11 @@ class BaseWriter(ABC):
     def write_many(self, stream_entries, *args, **kwargs):
         """Writes the input streams entry to the target output.
 
-        :returns: A List of StreamEntry. The result of writing the entry.
-                  Raises WriterException in case of errors.
+        Returns:
+            A List of StreamEntry. The result of writing the entry.
+
+        Raises:
+            WriterException: in case of errors.
 
         """
         pass
@@ -59,11 +65,12 @@ class ServiceWriter(BaseWriter):
     ):
         """Constructor.
 
-        :param service_or_name: a service instance or a key of the
-                                service registry.
-        :param identity: access identity.
-        :param insert: if True it will insert records which do not exist.
-        :param update: if True it will update records if they exist.
+        Args:
+            service_or_name: a service instance or a key of the
+                service registry.
+            identity: access identity.
+            insert: if True it will insert records which do not exist.
+            update: if True it will update records if they exist.
         """
         if isinstance(service_or_name, str):
             service_or_name = current_service_registry.get(service_or_name)
@@ -168,7 +175,8 @@ class YamlWriter(BaseWriter):
     def __init__(self, filepath, *args, **kwargs):
         """Constructor.
 
-        :param filepath: path of the output file.
+        Args:
+            filepath: path of the output file.
         """
         self._filepath = Path(filepath)
 
@@ -201,7 +209,8 @@ class AsyncWriter(BaseWriter):
     def __init__(self, writer, *args, **kwargs):
         """Constructor.
 
-        :param writer: writer to use.
+        Args:
+            writer: writer to use.
         """
         super().__init__(*args, **kwargs)
         self._writer = writer

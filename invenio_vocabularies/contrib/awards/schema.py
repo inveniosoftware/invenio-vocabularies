@@ -30,9 +30,9 @@ from .config import award_schemes
 class AwardOrganizationRelationSchema(ContribVocabularyRelationSchema):
     """Schema to define an organization relation in an award.
 
-    ``id`` is dereferenced against the ``affiliations`` vocabulary,
-    so passing just ``{"id": "<ror>"}`` populates ``name`` and
-    ``identifiers`` on read.
+    `id` is dereferenced against the `affiliations` vocabulary,
+    so passing just `{"id": "<ror>"}` populates `name` and
+    `identifiers` on read.
     """
 
     # `ServiceWriter._do_update` merges the dumped entry back in, so the

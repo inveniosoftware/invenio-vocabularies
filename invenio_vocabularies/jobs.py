@@ -205,11 +205,14 @@ class ImportORCIDJob(ProcessDataStreamJob):
     def _build_task_arguments(cls, job_obj, since=None, custom_args=None, **kwargs):
         """Build dict of arguments injected on task execution.
 
-        :param job_obj (Job): the Job object.
-        :param since (datetime): last time the job was executed.
-        :param custom_args (dict): when provided, takes precedence over any other
-            provided argument.
-        :return: a dict of arguments to be injected on task execution.
+        Args:
+            job_obj (Job): the Job object.
+            since (datetime): last time the job was executed.
+            custom_args (dict): when provided, takes precedence over any other
+                provided argument.
+
+        Returns:
+            a dict of arguments to be injected on task execution.
         """
         if custom_args:
             return custom_args

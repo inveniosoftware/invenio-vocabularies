@@ -25,21 +25,22 @@ def invenio_user_agent(default="Invenio"):
 def fetch_doi_file(doi, select_func, since=None):
     """Fetch one file linked from a DOI via FAIR signposting.
 
-    Resolves the linksets advertised at ``doi`` (signposting profile,
+    Resolves the linksets advertised at `doi` (signposting profile,
     RFC 9264 / inveniosoftware RDM-0071), picks the single item whose
-    metadata matches ``select_func``, and returns the bytes at its
-    ``href``. When ``since`` is given, the record's publication date
-    is read from the JSON-LD ``describedby`` entry first; if the
-    record was not republished after ``since``, ``None`` is returned
+    metadata matches `select_func`, and returns the bytes at its
+    `href`. When `since` is given, the record's publication date
+    is read from the JSON-LD `describedby` entry first; if the
+    record was not republished after `since`, `None` is returned
     without fetching the file.
 
     See https://github.com/inveniosoftware/rfcs/blob/master/rfcs/rdm-0071-signposting.md
 
-    :param doi: DOI (e.g. ``10.5281/zenodo.6347574``).
-    :param select_func: Callable invoked with each linkset ``item`` dict; the single
-        item for which it returns truthy is fetched.
-    :param since: Optional ``datetime``. The file is fetched only when the record was
-        republished at or after this point.
+    Args:
+        doi: DOI (e.g. `10.5281/zenodo.6347574`).
+        select_func: Callable invoked with each linkset `item` dict; the single
+            item for which it returns truthy is fetched.
+        since: Optional `datetime`. The file is fetched only when the record was
+            republished at or after this point.
     """
     if not doi.startswith(("http://", "https://")):
         doi = f"https://doi.org/{doi}"

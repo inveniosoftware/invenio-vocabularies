@@ -20,11 +20,12 @@ class StreamEntry:
     def __init__(self, entry, record=None, errors=None, op_type=None, exc=None):
         """Constructor for the StreamEntry class.
 
-        :param entry (object): The entry object, usually a record dict.
-        :param record (object): The record object, usually a record class.
-        :param errors (list, optional): List of errors. Defaults to None.
-        :param op_type (str, optional): The operation type. Defaults to None.
-        :param exc (str, optional): The raised unhandled exception. Defaults to None.
+        Args:
+            entry (object): The entry object, usually a record dict.
+            record (object): The record object, usually a record class.
+            errors (list, optional): List of errors. Defaults to None.
+            op_type (str, optional): The operation type. Defaults to None.
+            exc (str, optional): The raised unhandled exception. Defaults to None.
         """
         self.entry = entry
         self.record = record
@@ -36,7 +37,8 @@ class StreamEntry:
     def log_errors(self, logger=None):
         """Log the errors using the provided logger or the default logger.
 
-        :param logger (logging.Logger, optional): Logger instance to use. Defaults to None.
+        Args:
+            logger (logging.Logger, optional): Logger instance to use. Defaults to None.
         """
         if logger is None:
             logger = current_app.logger
@@ -69,9 +71,10 @@ class DataStream:
     ):
         """Constructor.
 
-        :param readers: an ordered list of readers.
-        :param writers: an ordered list of writers.
-        :param transformers: an ordered list of transformers to apply.
+        Args:
+            readers: an ordered list of readers.
+            writers: an ordered list of writers.
+            transformers: an ordered list of transformers to apply.
         """
         self._readers = readers
         self._transformers = transformers
