@@ -17,8 +17,9 @@ from ..datastreams.factories import WriterFactory
 def write_entry(writer_config, entry, subtask_run_id=None):
     """Write an entry.
 
-    :param writer: writer configuration as accepted by the WriterFactory.
-    :param entry: dictionary, StreamEntry is not serializable.
+    Args:
+        writer: writer configuration as accepted by the WriterFactory.
+        entry: dictionary, StreamEntry is not serializable.
     """
     job_ctx = job_context.get()
     job_id = job_ctx.get("job_id", None) if job_ctx is not EMPTY_JOB_CTX else None
@@ -65,8 +66,9 @@ def write_entry(writer_config, entry, subtask_run_id=None):
 def write_many_entry(writer_config, entries, subtask_run_id=None):
     """Write many entries.
 
-    :param writer: writer configuration as accepted by the WriterFactory.
-    :param entry: lisf ot dictionaries, StreamEntry is not serializable.
+    Args:
+        writer: writer configuration as accepted by the WriterFactory.
+        entry: lisf ot dictionaries, StreamEntry is not serializable.
     """
     job_ctx = job_context.get()
     job_id = job_ctx.get("job_id", None) if job_ctx is not EMPTY_JOB_CTX else None

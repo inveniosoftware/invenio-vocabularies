@@ -6,7 +6,7 @@
 [project]
 name = "invenio-vocabularies"
 description = "Invenio module for managing vocabularies."
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 authors = [
@@ -143,7 +143,6 @@ tests = [
   "pytest-black>=0.6.0",
   "pytest-invenio>=4.0.0,<5.0.0",
   "pytest_httpserver>=1.0.10",
-  "sphinx>=4.5",
 ]
 
 [build-system]
@@ -203,7 +202,7 @@ profile = "black"
 add_ignore = "D401"
 
 [tool.pytest.ini_options]
-addopts = '--black --isort --pydocstyle --doctest-glob="*.rst" --doctest-modules --cov=invenio_vocabularies --cov-report=term-missing'
+addopts = '--black --isort --pydocstyle --doctest-modules --cov=invenio_vocabularies --cov-report=term-missing'
 testpaths = "tests invenio_vocabularies"
 live_server_scope = "module"
 

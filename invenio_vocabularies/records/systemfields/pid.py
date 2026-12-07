@@ -68,9 +68,10 @@ class VocabularyPIDFieldContext(BaseVocabularyPIDFieldContext):
     def resolve(self, pid_value):
         """Resolve identifier.
 
-        :params pid_value: Either a tuple ``(type_id, pid_value)`` or just a
-            ``pid_value`` if the type context has been initialized using
-            ``with_type_ctx()``.
+        Args:
+            pid_value: Either a tuple `(type_id, pid_value)` or just a
+                `pid_value` if the type context has been initialized using
+                `with_type_ctx()`.
         """
         pid_type = self.pid_type
         if pid_type is None:

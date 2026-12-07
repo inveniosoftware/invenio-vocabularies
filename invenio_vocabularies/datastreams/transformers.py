@@ -24,8 +24,11 @@ class BaseTransformer(ABC):
     def apply(self, stream_entry, *args, **kwargs):
         """Applies the transformation to the entry.
 
-        :returns: A StreamEntry. The transformed entry.
-                  Raises TransformerError in case of errors.
+        Returns:
+            A StreamEntry. The transformed entry.
+
+        Raises:
+            TransformerError: in case of errors.
         """
         pass
 

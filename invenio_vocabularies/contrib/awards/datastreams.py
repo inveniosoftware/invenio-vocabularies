@@ -173,23 +173,24 @@ class CORDISProjectTransformer(BaseTransformer):
     }
     """Defaults for the PIC -> ROR mapping loader.
 
-    - ``source``: Zenodo concept DOI or local CSV path. When ``None``, the
-      ``VOCABULARIES_AWARDS_PIC_MAPPING_SOURCE`` config is used.
-    - ``filename``: filename of the mapping CSV inside the Zenodo record.
-    - ``accepted_confidence``: rows whose ``confidence`` column is not in this set
+    - `source`: Zenodo concept DOI or local CSV path. When `None`, the
+      `VOCABULARIES_AWARDS_PIC_MAPPING_SOURCE` config is used.
+    - `filename`: filename of the mapping CSV inside the Zenodo record.
+    - `accepted_confidence`: rows whose `confidence` column is not in this set
       are dropped.
     """
 
     def __init__(self, *args, pic_mapping=None, pic_mapping_params=None, **kwargs):
         """Constructor.
 
-        :param pic_mapping: Explicit ``{pic: ror}`` dict (used by tests). When ``None``,
-            the mapping is lazy-loaded on first access from the merged
-            :attr:`pic_mapping_params`. If no ``source`` ends up set (neither in the
-            merged params nor in ``VOCABULARIES_AWARDS_PIC_MAPPING_SOURCE``), all
-            organizations are emitted as free-text names.
-        :param pic_mapping_params: Per-instance overrides for
-            :attr:`pic_mapping_params`; kwarg keys win over the class default.
+        Args:
+            pic_mapping: Explicit `{pic: ror}` dict (used by tests). When `None`,
+                the mapping is lazy-loaded on first access from the merged
+                `pic_mapping_params`. If no `source` ends up set (neither in the
+                merged params nor in `VOCABULARIES_AWARDS_PIC_MAPPING_SOURCE`), all
+                organizations are emitted as free-text names.
+            pic_mapping_params: Per-instance overrides for
+                `pic_mapping_params`; kwarg keys win over the class default.
         """
         super().__init__(*args, **kwargs)
         self._pic_mapping = pic_mapping
@@ -219,17 +220,18 @@ class CORDISProjectTransformer(BaseTransformer):
 
     @staticmethod
     def _load_pic_mapping(source, *, filename, accepted_confidence):
-        """Load the PIC -> ROR mapping into a ``{pic: ror_id}`` dict.
+        """Load the PIC -> ROR mapping into a `{pic: ror_id}` dict.
 
         The producer side merges human overrides into the published
         CSV before publication, so the consumer reads a single file.
 
-        :param source: Concept DOI of the Zenodo record holding the mapping, or a
-            local file path to the CSV.
-        :param filename: Filename of the mapping CSV inside the Zenodo record (used to
-            pick the right item from the linkset).
-        :param accepted_confidence: Rows whose ``confidence`` column is not in this set
-            are dropped.
+        Args:
+            source: Concept DOI of the Zenodo record holding the mapping, or a
+                local file path to the CSV.
+            filename: Filename of the mapping CSV inside the Zenodo record (used to
+                pick the right item from the linkset).
+            accepted_confidence: Rows whose `confidence` column is not in this set
+                are dropped.
         """
         if is_doi(source):
             try:
