@@ -160,7 +160,7 @@ def delete(vocabulary, identifier, all):
         try:
             if service.delete(system_identity, identifier):
                 click.secho(f"{identifier} deleted from {vocabulary}.", fg="green")
-        except (PIDDeletedError, PIDDoesNotExistError):
+        except PIDDeletedError, PIDDoesNotExistError:
             click.secho(f"PID {identifier} not found.")
     elif all:
         items = service.scan(system_identity)
@@ -168,5 +168,5 @@ def delete(vocabulary, identifier, all):
             try:
                 if service.delete(system_identity, item["id"]):
                     click.secho(f"{item['id']} deleted from {vocabulary}.", fg="green")
-            except (PIDDeletedError, PIDDoesNotExistError):
+            except PIDDeletedError, PIDDoesNotExistError:
                 click.secho(f"PID {item['id']} not found.")

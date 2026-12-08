@@ -112,7 +112,7 @@ class ServiceWriter(BaseWriter):
                 try:
                     current_app.logger.debug("Attempting to update entry.")
                     return self._do_update(entry)
-                except (NoResultFound, PIDDoesNotExistError):
+                except NoResultFound, PIDDoesNotExistError:
                     raise WriterError([f"Vocabulary entry does not exist: {entry}"])
             else:
                 raise WriterError(
