@@ -157,7 +157,12 @@ class UpdateAwardsCordisJob(ProcessDataStreamJob):
                     {"args": {"mode": "r", "regex": "\\.xml$"}, "type": "zip"},
                     {"args": {"root_element": "project"}, "type": "xml"},
                 ],
-                "transformers": [{"type": "cordis-award"}],
+                "transformers": [
+                    {
+                        "type": "cordis-award",
+                        "args": {"since": since.isoformat() if since else None},
+                    }
+                ],
                 "writers": [
                     {
                         "args": {

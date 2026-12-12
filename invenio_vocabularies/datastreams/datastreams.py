@@ -111,7 +111,7 @@ class DataStream:
                 if transformed_entry.errors:
                     transformed_entries_with_errors.append(transformed_entry)
                     yield transformed_entry
-                elif self.filter(transformed_entry):
+                elif transformed_entry.filtered or self.filter(transformed_entry):
                     transformed_entry.filtered = True
                     yield transformed_entry
                 else:
