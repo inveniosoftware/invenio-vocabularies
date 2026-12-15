@@ -64,7 +64,7 @@ export const FundingFieldItem = ({
     <List.Item
       ref={dropRef}
       key={compKey}
-      className={hidden ? "deposit-drag-listitem hidden" : "deposit-drag-listitem"}
+      className={hidden ? "deposit-drag-listitem drag-ghost" : "deposit-drag-listitem"}
     >
       <List.Content floated="right">
         <Button size="mini" type="button" onClick={() => removeFunding(index)}>
