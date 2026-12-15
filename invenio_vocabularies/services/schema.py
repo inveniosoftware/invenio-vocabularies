@@ -133,14 +133,14 @@ class ModePIDFieldVocabularyMixin:
         if not is_create:
             data.pop("id", None)
 
-    @post_load(pass_many=False)
+    @post_load(pass_collection=False)
     def move_id(self, data, **kwargs):
         """Moves id to pid."""
         if "id" in data:
             data["pid"] = data.pop("id")
         return data
 
-    @pre_dump(pass_many=False)
+    @pre_dump(pass_collection=False)
     def extract_pid_value(self, data, **kwargs):
         """Extracts the PID value."""
         data["id"] = data.pid.pid_value
