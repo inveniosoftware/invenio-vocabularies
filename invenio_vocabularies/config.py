@@ -6,6 +6,7 @@
 """Vocabularies configuration."""
 
 import re
+from datetime import timedelta
 
 from idutils import is_doi, is_gnd, is_isni, is_orcid, is_ror, is_url
 from invenio_i18n import lazy_gettext as _
@@ -164,6 +165,16 @@ VOCABULARIES_AWARDS_CORDIS_INSERT = False
 
 VOCABULARIES_AWARDS_CORDIS_UPDATE = True
 """Whether the CORDIS awards job can update existing award records."""
+
+VOCABULARIES_AWARDS_CORDIS_SINCE_DELTA = timedelta(days=40)
+"""Subtracted from the last run time (``since``) before skipping CORDIS projects by
+``lastUpdateDate``. A ``timedelta`` or its keyword arguments as a dict (e.g.
+``{"days": 40}``, settable from an environment variable).
+
+CORDIS dumps are published days or weeks after being built (about monthly, e.g. built
+2026-11-05, published 2026-11-10), so projects updated shortly before the last run may
+only appear in a later dump.
+"""
 
 VOCABULARIES_NAMES_SCHEMES = {
     "orcid": {"label": _("ORCID"), "validator": is_orcid, "datacite": "ORCID"},

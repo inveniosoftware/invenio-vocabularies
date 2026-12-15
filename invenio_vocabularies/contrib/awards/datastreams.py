@@ -6,6 +6,7 @@
 import csv
 import io
 import os
+from datetime import datetime, timedelta, timezone
 
 import requests
 from flask import current_app
@@ -180,7 +181,9 @@ class CORDISProjectTransformer(BaseTransformer):
       are dropped.
     """
 
-    def __init__(self, *args, pic_mapping=None, pic_mapping_params=None, **kwargs):
+    def __init__(
+        self, *args, pic_mapping=None, pic_mapping_params=None, since=None, **kwargs
+    ):
         """Constructor.
 
         :param pic_mapping: Explicit ``{pic: ror}`` dict (used by tests). When ``None``,
@@ -190,8 +193,20 @@ class CORDISProjectTransformer(BaseTransformer):
             organizations are emitted as free-text names.
         :param pic_mapping_params: Per-instance overrides for
             :attr:`pic_mapping_params`; kwarg keys win over the class default.
+        :param since: ISO datetime string of the last run. Projects last updated in
+            CORDIS before ``since - VOCABULARIES_AWARDS_CORDIS_SINCE_DELTA`` are
+            marked as filtered and not transformed.
         """
         super().__init__(*args, **kwargs)
+        self._since = None
+        if since:
+            since = datetime.fromisoformat(since)
+            if since.tzinfo:
+                since = since.astimezone(timezone.utc).replace(tzinfo=None)
+            delta = current_app.config["VOCABULARIES_AWARDS_CORDIS_SINCE_DELTA"]
+            if isinstance(delta, dict):
+                delta = timedelta(**delta)
+            self._since = since - delta
         self._pic_mapping = pic_mapping
         self._pic_mapping_params = {
             **self.pic_mapping_params,
@@ -258,6 +273,19 @@ class CORDISProjectTransformer(BaseTransformer):
     def apply(self, stream_entry, **kwargs):
         """Applies the transformation to the stream entry."""
         record = stream_entry.entry
+
+        # CORDIS dates have no timezone. Assuming they are Brussels time (ahead of
+        # UTC), reading them as UTC only makes projects look newer, so none are
+        # skipped by mistake.
+        last_update = record.get("lastupdatedate")
+        if (
+            self._since
+            and last_update
+            and datetime.fromisoformat(last_update) < self._since
+        ):
+            stream_entry.filtered = True
+            return stream_entry
+
         award = {}
 
         funder_id = current_app.config["VOCABULARIES_AWARDS_EC_ROR_ID"]

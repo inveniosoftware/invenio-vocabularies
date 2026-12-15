@@ -9,7 +9,13 @@ from pathlib import Path
 
 import pytest
 
-from invenio_vocabularies.datastreams.factories import DataStreamFactory
+from invenio_vocabularies.datastreams.datastreams import DataStream
+from invenio_vocabularies.datastreams.factories import (
+    DataStreamFactory,
+    ReaderFactory,
+)
+from invenio_vocabularies.datastreams.transformers import BaseTransformer
+from invenio_vocabularies.datastreams.writers import BaseWriter
 
 
 @pytest.fixture(scope="module")
@@ -158,3 +164,39 @@ def test_datastream_filter_skips_entries(app, vocabulary_config):
 
     invalid = next(stream_iter)
     assert invalid.errors
+
+
+def test_datastream_skips_entries_filtered_by_transformer(app):
+    """A transformer can mark an entry as filtered, and it is then not written."""
+    written = []
+
+    class OddFilter(BaseTransformer):
+        """Filters odd entries."""
+
+        def apply(self, stream_entry, *args, **kwargs):
+            """Mark odd entries as filtered."""
+            stream_entry.filtered = stream_entry.entry % 2 == 1
+            return stream_entry
+
+    class Recorder(BaseWriter):
+        """Records written entries."""
+
+        def write(self, stream_entry, *args, **kwargs):
+            """Record the written entry."""
+            written.append(stream_entry.entry)
+            return stream_entry
+
+        def write_many(self, stream_entries, *args, **kwargs):
+            """NOP write."""
+
+    datastream = DataStream(
+        readers=[
+            ReaderFactory.create({"type": "test", "args": {"origin": [1, 2, 3, 4]}})
+        ],
+        transformers=[OddFilter()],
+        writers=[Recorder()],
+    )
+    results = [(entry.entry, entry.filtered) for entry in datastream.process()]
+
+    assert written == [2, 4]
+    assert results == [(1, True), (3, True), (2, False), (4, False)]
